@@ -13,7 +13,11 @@
  *  - pushes, and on rejection pulls again and retries;
  *  - also pushes any earlier local commits a previous failed run left behind;
  *  - appends every run to daily.log and exits non-zero on any failure, so the
- *    scheduled task's "Last Run Result" shows it.
+ *    scheduled task's "Last Run Result" shows it;
+ *  - on a Mac, alerts on failure (notification + a dialog that stays up): an
+ *    expired bizee login offers "Log in now", which opens Terminal and runs
+ *    `npm run login && npm run daily`; anything else offers the log.
+ *    DBPLUS_NO_ALERT=1 turns it off.
  */
 const { execSync, spawnSync } = require('child_process');
 const fs = require('fs');
@@ -60,6 +64,53 @@ function sync() {
     }
 }
 
+/** scrape.js's exit code when the bizee session expired (EXIT_LOGIN_NEEDED). */
+const SCRAPE_LOGIN_NEEDED = 2;
+
+class LoginNeeded extends Error {}
+
+/**
+ * Failure alert for the scheduled run, which nobody watches: a notification
+ * and a dialog that waits (up to 4 hours) for an answer. Mac only; never
+ * throws. The AppleScript gets its text as arguments, so nothing in the
+ * message has to be escaped.
+ */
+function alertFailure(loginNeeded, detail) {
+    if (process.platform !== 'darwin' || process.env.DBPLUS_NO_ALERT === '1') return;
+    const title = 'DB+ Resource Guide data';
+    const message = loginNeeded
+        ? 'The bizee login expired, so the Resource Guide data wasn\'t updated. Log in again (with the email code) to update it.'
+        : `The daily Resource Guide update failed: ${detail.split('\n')[0].slice(0, 200)}`;
+    const script = [
+        'on run argv',
+        '  set {theTitle, theMessage, repoDir, logFile, loginNeeded} to argv',
+        '  display notification theMessage with title theTitle sound name "Basso"',
+        '  if loginNeeded is "1" then',
+        '    set choices to {"Later", "Log in now"}',
+        '  else',
+        '    set choices to {"Later", "Open log"}',
+        '  end if',
+        '  set answer to display dialog theMessage with title theTitle buttons choices default button 2 with icon caution giving up after 14400',
+        '  if gave up of answer then return',
+        '  if button returned of answer is "Log in now" then',
+        '    tell application "Terminal"',
+        '      activate',
+        '      do script "cd " & quoted form of repoDir & " && npm run login && npm run daily"',
+        '    end tell',
+        '  else if button returned of answer is "Open log" then',
+        '    do shell script "open " & quoted form of logFile',
+        '  end if',
+        'end run',
+    ];
+    const args = script.flatMap((line) => ['-e', line]);
+    args.push(title, message, ROOT, LOG_FILE, loginNeeded ? '1' : '0');
+    try {
+        spawnSync('osascript', args, { stdio: 'ignore' });
+    } catch {
+        // No alert is better than a crash on top of the failure.
+    }
+}
+
 function pushWithRetry(attempts = 3) {
     for (let i = 1; i <= attempts; i++) {
         try {
@@ -86,6 +137,9 @@ function main() {
         stdio: 'inherit',
         env: process.env,
     });
+    if (res.status === SCRAPE_LOGIN_NEEDED) {
+        throw new LoginNeeded('bizee login expired — run "npm run login", then "npm run daily".');
+    }
     if (res.status !== 0) throw new Error(`scrape.js exited with code ${res.status}`);
 
     if (git('status --porcelain -- states.json')) {
@@ -112,6 +166,8 @@ function main() {
 try {
     main();
 } catch (e) {
-    log(`FAILED: ${String(e.stderr || e.message).trim()}`);
+    const detail = String(e.stderr || e.message).trim();
+    log(`FAILED: ${detail}`);
+    alertFailure(e instanceof LoginNeeded, detail);
     process.exit(1);
 }

@@ -33,6 +33,9 @@ try {
 }
 
 const COOKIES_FILE = path.join(__dirname, 'cookies.json');
+/** Exit code when the bizee session expired and couldn't be renewed: daily.js
+ *  tells the person to run "npm run login" (see its failure alert). */
+const EXIT_LOGIN_NEEDED = 2;
 const OUTPUT_FILE = path.join(__dirname, 'states.json');
 const LOGIN_URL = 'https://bizee.tech/login';
 const BASE_URL = 'https://bizee.tech/resources-guide/?state=';
@@ -584,7 +587,7 @@ async function main() {
                 const loggedIn = await login(page, isLoginMode);
                 if (!loggedIn) {
                     console.log('Login failed. Exiting.');
-                    process.exit(1);
+                    process.exit(EXIT_LOGIN_NEEDED);
                 }
             } else {
                 console.log('Saved session is valid');
@@ -594,7 +597,7 @@ async function main() {
             const loggedIn = await login(page, isLoginMode);
             if (!loggedIn) {
                 console.log('Login failed. Exiting.');
-                process.exit(1);
+                process.exit(EXIT_LOGIN_NEEDED);
             }
         }
 
