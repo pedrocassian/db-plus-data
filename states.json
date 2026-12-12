@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-10T21:45:59.683Z",
-  "lastChecked": "2026-12-11T13:03:33.631Z",
+  "lastUpdated": "2026-12-12T13:03:31.754Z",
+  "lastChecked": "2026-12-12T13:03:31.754Z",
   "stateCount": 51,
   "states": {
     "AL": {
@@ -1946,9 +1946,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$60",
-          "corp": "$60",
-          "npc": "$60"
+          "llc": "$50",
+          "corp": "$50",
+          "npc": "$50"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -2548,9 +2548,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$10",
-          "corp": "$10",
-          "npc": "$10"
+          "llc": "$5",
+          "corp": "$9",
+          "npc": "$9"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -3150,9 +3150,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$8",
-          "corp": "$8",
-          "npc": "$8"
+          "llc": "$5",
+          "corp": "$5",
+          "npc": "$5"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -3746,7 +3746,7 @@
           "bizee": "$99",
           "llc": "$26",
           "corp": "$26",
-          "npc": "$26"
+          "npc": "$6"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -5823,9 +5823,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$43",
-          "corp": "$43",
-          "npc": "$43"
+          "llc": "$42",
+          "corp": "$42",
+          "npc": "$42"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -6121,8 +6121,8 @@
         "Good Standing": {
           "bizee": "$99",
           "llc": "$31",
-          "corp": "$30",
-          "npc": "$30"
+          "corp": "$15",
+          "npc": "$15"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -7308,9 +7308,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$12",
-          "corp": "$12",
-          "npc": "$12"
+          "llc": "$11",
+          "corp": "$11",
+          "npc": "$11"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -7894,9 +7894,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$50",
-          "corp": "$50",
-          "npc": "$50"
+          "llc": "$9",
+          "corp": "$9",
+          "npc": "$9"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -8152,7 +8152,7 @@
       "formationTimes": {
         "LLC": {
           "normal": "3 Weeks",
-          "expedited": "1 Business Day"
+          "expedited": "2 Business Days"
         },
         "Corporations": {
           "normal": "3 Weeks",
@@ -8508,9 +8508,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$35",
-          "corp": "$35",
-          "npc": "$35"
+          "llc": "$7",
+          "corp": "$7",
+          "npc": "$7"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -9629,11 +9629,11 @@
       "formationTimes": {
         "LLC": {
           "normal": "4 Weeks",
-          "expedited": "5 Business Days"
+          "expedited": "3 Business Days"
         },
         "Corporations": {
           "normal": "4 Weeks",
-          "expedited": "13 Business Days"
+          "expedited": "10 Business Days"
         },
         "Nonprofit": {
           "normal": "4 Weeks",
@@ -9676,9 +9676,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$15",
-          "corp": "$15",
-          "npc": "$15"
+          "llc": "$13",
+          "corp": "$13",
+          "npc": "$13"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -10828,9 +10828,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$50",
-          "corp": "$50",
-          "npc": "$50"
+          "llc": "$10",
+          "corp": "$10",
+          "npc": "$10"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -11438,7 +11438,7 @@
           "bizee": "$99",
           "llc": "$22",
           "corp": "$22",
-          "npc": "$22"
+          "npc": "$7"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -14354,9 +14354,9 @@
         },
         "Good Standing": {
           "bizee": "$99",
-          "llc": "$20",
-          "corp": "$20",
-          "npc": "$20"
+          "llc": "$11",
+          "corp": "$11",
+          "npc": "$11"
         },
         "Annual Report": {
           "bizee": "$129",
@@ -14966,7 +14966,7 @@
           "bizee": "$99",
           "llc": "$50",
           "corp": "$50",
-          "npc": "$50"
+          "npc": "$40"
         },
         "Annual Report": {
           "bizee": "$129",
