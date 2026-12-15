@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-12T13:03:31.754Z",
-  "lastChecked": "2026-12-14T13:03:34.242Z",
+  "lastUpdated": "2026-12-15T13:03:30.488Z",
+  "lastChecked": "2026-12-15T13:03:30.488Z",
   "stateCount": 51,
   "states": {
     "AL": {
@@ -205,14 +205,16 @@
                 },
                 {
                   "label": "Due",
-                  "value": "Annual Year: April 15\nFiscal Year: 3½ months after beginning of tax year"
+                  "value": "Annual Year: March 15 for multi-member LLCs, and April 15 for single-member LLCs\nFiscal Year: 3½ months after beginning of tax year"
                 },
                 {
                   "label": "Note",
                   "value": "LLCs elected to be taxed as corporations follow corporation rules."
                 }
               ],
-              "notes": []
+              "notes": [
+                "If the tax calculated on the return is $100 or less, no return or payment is required."
+              ]
             }
           ]
         },
@@ -232,7 +234,7 @@
                 },
                 {
                   "label": "Due",
-                  "value": "Annual Year: April 15\nFiscal Year: 3½ months after beginning of tax year"
+                  "value": "Annual Year: March 15\nFiscal Year: 3½ months after beginning of tax year"
                 },
                 {
                   "label": "Note",
@@ -5943,7 +5945,7 @@
         "LLC Requirement": {
           "title": "Annual Report",
           "frequency": "Annually",
-          "dueDate": "April 15th",
+          "dueDate": "April 10th",
           "stateFee": "{STATE_FEE}",
           "filingFee": "{SERVICE_FEE}",
           "sections": [
@@ -5956,7 +5958,7 @@
                 },
                 {
                   "label": "Due Date",
-                  "value": "April 15th"
+                  "value": "April 10th"
                 },
                 {
                   "label": "State Fee",
@@ -5974,7 +5976,7 @@
         "Corporation Requirement": {
           "title": "Annual Report",
           "frequency": "Annually",
-          "dueDate": "April 15th",
+          "dueDate": "April 10th",
           "stateFee": "{STATE_FEE}",
           "filingFee": "{SERVICE_FEE}",
           "sections": [
@@ -5987,7 +5989,7 @@
                 },
                 {
                   "label": "Due Date",
-                  "value": "April 15th"
+                  "value": "April 10th"
                 },
                 {
                   "label": "State Fee",
@@ -6005,7 +6007,7 @@
         "Nonprofit Requirement": {
           "title": "Annual Report",
           "frequency": "Annually",
-          "dueDate": "April 15th",
+          "dueDate": "April 10th",
           "stateFee": "{STATE_FEE}",
           "filingFee": "{SERVICE_FEE}",
           "sections": [
@@ -6018,7 +6020,7 @@
                 },
                 {
                   "label": "Due Date",
-                  "value": "April 15th"
+                  "value": "April 10th"
                 },
                 {
                   "label": "State Fee",
