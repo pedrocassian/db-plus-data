@@ -1,0 +1,51 @@
+name: Publish states.json for Agent+
+
+# Agent+ reads the Resource Guide data from the agent-plus-static bucket
+# (https://storage.googleapis.com/agent-plus-static/resource-guide/states.json),
+# so this repo can stay private. The Mac's daily job pushes states.json here
+# as before; this copies each new version to the bucket.
+#
+# Needs the GCP_SA_KEY secret: the same deployer service-account key the
+# Agent-Plus repo uses to publish the extension (it can write that bucket).
+
+on:
+  push:
+    branches: [main]
+    paths: [states.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-states
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check states.json
+        run: |
+          node -e "
+            const d = require('./states.json');
+            if (!d.stateCount || d.stateCount < 40) throw new Error('states.json looks incomplete (' + d.stateCount + ' states)');
+            console.log(d.stateCount + ' states, updated ' + d.lastUpdated);
+          "
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/upload-cloud-storage@v2
+        with:
+          path: states.json
+          destination: agent-plus-static/resource-guide/
+          parent: false
+          headers: |-
+            content-type: application/json
+            cache-control: no-cache, max-age=0
