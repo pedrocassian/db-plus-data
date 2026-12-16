@@ -1,73 +1,95 @@
-name: Scrape Resource Guide Data
+name: Resource Guide daily update
+
+# Runs the same job as the Mac's scheduled task (`npm run daily`: sync →
+# scrape → commit → push), on GitHub's servers, so it doesn't depend on
+# anyone's computer.
+#
+# History: the first CI version was switched off on 2026-05-27 because
+#   1) Bizee blocked GitHub's (datacenter) IPs — page loads hung, and
+#   2) the email 2FA code couldn't be entered unattended.
+# (2) is solved: daily.js reads the code from Gmail (GMAIL_WEBAPP_URL /
+# GMAIL_WEBAPP_TOKEN). (1) may or may not still hold — the "Can GitHub reach
+# bizee.tech?" step checks it first and fails fast with a clear message.
+#
+# The daily schedule only runs once the repository variable
+# DBPLUS_CI_SCHEDULE is "on" (Settings → Secrets and variables → Actions →
+# Variables), set after a manual run works. Then switch off the Mac's
+# scheduled task, so the two don't both log in and race for 2FA codes.
+#
+# Secrets (Settings → Secrets and variables → Actions → Secrets):
+#   BIZEE_USERNAME, BIZEE_PASSWORD   — a dedicated bizee account
+#   GMAIL_WEBAPP_URL, GMAIL_WEBAPP_TOKEN — the Apps Script that returns the
+#     latest 2FA code (or GMAIL_USER + GMAIL_APP_PASSWORD for IMAP instead)
+# A failed run emails the repository owner (GitHub's default notifications).
 
 on:
-  # Daily schedule disabled 2026-05-27. Two blockers make CI unworkable:
-  #   1) Bizee blocks GitHub Actions / datacenter IPs — every page navigation
-  #      hangs and times out, even with valid cookies (verified: identical
-  #      cookies scrape all 51 states fine from a residential IP).
-  #   2) Sessions expire ~every 3 days and re-login needs email 2FA that CI
-  #      cannot complete.
-  # Scraping now runs via the local scheduled task (residential IP), which works.
-  # Re-enabling the cron will NOT help unless the IP block is solved (e.g. a proxy).
-  # schedule:
-  #   # Run daily at 6:00 AM UTC (1:00 AM EST / 10:00 PM PST)
-  #   - cron: '0 6 * * *'
-  workflow_dispatch: # Manual trigger (will still fail from CI IPs — kept for testing)
+  schedule:
+    # 10:23 UTC = 5:23 AM EST / 4:23 AM CST, before the team starts.
+    - cron: '23 10 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: resource-guide-daily
+  cancel-in-progress: false
+
 jobs:
-  scrape:
+  daily:
+    if: github.event_name == 'workflow_dispatch' || vars.DBPLUS_CI_SCHEDULE == 'on'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Can GitHub reach bizee.tech?
+        run: |
+          set +e
+          result=$(curl -sS -m 30 -o /dev/null -w '%{http_code} in %{time_total}s' https://bizee.tech/login 2>&1)
+          code=$?
+          echo "bizee.tech/login → $result"
+          if [ $code -ne 0 ] || ! echo "$result" | grep -qE '^(200|302)'; then
+            echo "::error::bizee.tech didn't answer GitHub's servers normally ($result). Bizee still blocks datacenter IPs, so this can't run here — see the notes at the top of this workflow file."
+            exit 1
+          fi
 
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          cache: npm
 
-      - name: Install dependencies
+      - name: Install dependencies (and the scraper's Chrome)
         run: npm ci
 
-      - name: Restore cookies
+      - name: Restore saved cookies (optional)
         env:
           BIZEE_COOKIES: ${{ secrets.BIZEE_COOKIES }}
         run: |
-          if [ -n "$BIZEE_COOKIES" ]; then
-            echo "$BIZEE_COOKIES" > cookies.json
-            echo "Cookies restored from secret"
-          else
-            echo "No saved cookies found"
-          fi
+          if [ -n "$BIZEE_COOKIES" ]; then printf %s "$BIZEE_COOKIES" > cookies.json; echo "Cookies restored"; else echo "No saved cookies: will log in"; fi
 
-      - name: Run scraper
+      - name: Update the Resource Guide data
         env:
           BIZEE_USERNAME: ${{ secrets.BIZEE_USERNAME }}
           BIZEE_PASSWORD: ${{ secrets.BIZEE_PASSWORD }}
-        run: node scrape.js
-
-      - name: Check output
+          GMAIL_WEBAPP_URL: ${{ secrets.GMAIL_WEBAPP_URL }}
+          GMAIL_WEBAPP_TOKEN: ${{ secrets.GMAIL_WEBAPP_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          HEADLESS: '1'
+          DBPLUS_NO_ALERT: '1'
         run: |
-          if [ -f states.json ]; then
-            echo "states.json generated successfully"
-            echo "Size: $(wc -c < states.json) bytes"
-            echo "States: $(node -e "const d=require('./states.json'); console.log(d.stateCount)")"
-          else
-            echo "ERROR: states.json was not created"
+          if [ -z "$BIZEE_USERNAME" ] || [ -z "$BIZEE_PASSWORD" ]; then
+            echo "::error::Add the BIZEE_USERNAME and BIZEE_PASSWORD secrets first."
             exit 1
           fi
-
-      - name: Commit and push
-        run: |
           git config user.name "DB+ Scraper"
           git config user.email "dbplus-scraper@users.noreply.github.com"
-          git add states.json
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Update state data $(date -u +%Y-%m-%d)"
-            git push
-          fi
+          node daily.js
+
+      - name: Run log
+        if: always()
+        run: cat daily.log 2>/dev/null || true
