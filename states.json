@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-15T13:03:30.488Z",
-  "lastChecked": "2026-12-18T13:03:50.317Z",
+  "lastUpdated": "2026-12-19T13:03:36.472Z",
+  "lastChecked": "2026-12-19T13:03:36.472Z",
   "stateCount": 51,
   "states": {
     "AL": {
@@ -7830,19 +7830,19 @@
     "NE": {
       "formationFees": {
         "LLC": {
-          "stateFee": "$103",
+          "stateFee": "$105",
           "expeditedFee": "$50"
         },
         "S-Corporation": {
-          "stateFee": "$103",
+          "stateFee": "$105",
           "expeditedFee": "§\n                        \n                        $50"
         },
         "C-Corporation": {
-          "stateFee": "$103",
+          "stateFee": "$105",
           "expeditedFee": "$50"
         },
         "Nonprofit": {
-          "stateFee": "$27",
+          "stateFee": "$28",
           "expeditedFee": "$50"
         }
       },
@@ -7872,9 +7872,9 @@
       "miscFilingFees": {
         "Foreign Qualification": {
           "bizee": "$199",
-          "llc": "$114",
-          "corp": "$103",
-          "npc": "$27"
+          "llc": "$115",
+          "corp": "$105",
+          "npc": "$28"
         },
         "Amendment": {
           "bizee": "$99",
@@ -7884,9 +7884,9 @@
         },
         "Change of Registered Agent": {
           "bizee": "$99",
-          "llc": "$27",
-          "corp": "$27",
-          "npc": "$27"
+          "llc": "$28",
+          "corp": "$28",
+          "npc": "$28"
         },
         "Assumed Business Name": {
           "bizee": "$99",
