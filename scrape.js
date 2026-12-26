@@ -11,16 +11,6 @@ const STATES = [
     'SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','DC'
 ];
 
-// Optional Obsidian sync (local-only enhancement). Guarded so the scraper still
-// runs in CI / environments where sync-obsidian.js or an Obsidian vault is absent.
-let syncToObsidian = () => {};
-let OBSIDIAN_DIR = '';
-try {
-    ({ syncToObsidian, OBSIDIAN_DIR } = require('./sync-obsidian'));
-} catch (e) {
-    console.log('Obsidian sync module not available — skipping local sync');
-}
-
 // Optional Gmail IMAP auto-fetch for the 2FA verification code. When configured
 // (gmail-config.json or GMAIL_USER/GMAIL_APP_PASSWORD), login can self-heal
 // unattended — including the local scheduled task.
@@ -649,13 +639,9 @@ async function main() {
         console.log(`Output: ${OUTPUT_FILE}`);
 
         if (dataChanged) {
-            // Sync to Obsidian if available
-            if (fs.existsSync(OBSIDIAN_DIR)) {
-                console.log('Data changed — syncing to Obsidian...');
-                syncToObsidian();
-            }
+            console.log('Data changed — states.json updated');
         } else {
-            console.log('No data changes — recorded lastChecked only, skipping Obsidian sync');
+            console.log('No data changes — recorded lastChecked only');
         }
 
     } catch (err) {
