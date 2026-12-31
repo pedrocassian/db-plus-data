@@ -5,8 +5,9 @@ name: Publish states.json for Agent+
 # so this repo can stay private. The Mac's daily job pushes states.json here
 # as before; this copies each new version to the bucket.
 #
-# Needs the GCP_SA_KEY secret: the same deployer service-account key the
-# Agent-Plus repo uses to publish the extension (it can write that bucket).
+# Signs in to Google Cloud without a key file: GitHub's own token is trusted
+# by the "github" workload identity pool in agent-plus-502604, which lets this
+# repo act as agent-plus-deployer (the account that can write that bucket).
 
 on:
   push:
@@ -16,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: publish-states
@@ -39,7 +41,8 @@ jobs:
       - id: auth
         uses: google-github-actions/auth@v2
         with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
+          workload_identity_provider: projects/505725808499/locations/global/workloadIdentityPools/github/providers/agent-plus-repos
+          service_account: agent-plus-deployer@agent-plus-502604.iam.gserviceaccount.com
 
       - uses: google-github-actions/upload-cloud-storage@v2
         with:
