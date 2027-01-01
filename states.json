@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-29T13:03:33.878Z",
-  "lastChecked": "2026-12-31T13:03:30.831Z",
+  "lastUpdated": "2027-01-01T13:03:32.054Z",
+  "lastChecked": "2027-01-01T13:03:32.054Z",
   "stateCount": 51,
   "states": {
     "AL": {
@@ -14622,15 +14622,15 @@
       "formationTimes": {
         "LLC": {
           "normal": "3 Weeks",
-          "expedited": "8 Business Day"
+          "expedited": "12 Business Day"
         },
         "Corporations": {
           "normal": "3 Weeks",
-          "expedited": "8 Business Days"
+          "expedited": "12 Business Days"
         },
         "Nonprofit": {
           "normal": "3 Weeks",
-          "expedited": "8 Business Day"
+          "expedited": "12 Business Day"
         }
       },
       "companyAddress": {
